@@ -18,7 +18,10 @@
         <button id="damage_tab-btn" class="tab-btn" onclick="showTab('tab_damage',this)">ダメージ</button>
         <button id="hit_tab-btn" class="tab-btn" onclick="showTab('tab_hit',this)">命中</button>
         <button id="avoid_tab-btn" class="tab-btn" onclick="showTab('tab_avoid',this)">回避</button>
-        <button id="data_tab-btn" class="tab-btn" onclick="showTab('tab_save',this)">データ管理</button>
+        <button id="magic_tab-btn" class="tab-btn" onclick="showTab('tab_magic',this)">魔力</button>
+        <button id="life_res_tab-btn" class="tab-btn" onclick="showTab('tab_life_res',this)">生命抵抗</button>
+        <button id="spirit_res_tab-btn" class="tab-btn" onclick="showTab('tab_spirit_res',this)">精神抵抗</button>
+        <button id="data_tab-btn" class="tab-btn" onclick="showTab('tab_save',this)">データ<br>管理</button>
         <button id="hint_tab-btn" class="tab-btn" onclick="showTab('tab_hint',this)">ヒント</button>
 
       </div>
@@ -88,6 +91,9 @@
         <div>
           <input type="checkbox" class="chk 2" id="enable_no_critical"> クリティカル無し
         </div>
+        <div>
+          <input type="checkbox" class="chk 2" id="enable_mode_2d6"> 2d6で出力
+        </div>        
       </div>
       <hr>
 
@@ -109,8 +115,6 @@
 
       
     </div>
-
-
 
     <div id="tab_hit" class="tab-content">
       <div class="row">
@@ -177,7 +181,14 @@
 
       <hr>
       <p style="margin:20px 0px"></p>
+      <div class="row change">
+        <div id="avoid_buttons"></div>
+      </div>      
       <div class="row">
+        <div class="row part" style="position: relative;">
+          <input id="avoid_name_field"  class="fld 2" placeholder="">
+          <label class="lab weapon" for="avoid_name_field">技能名等</label>
+        </div>        
         <div class="row part" style="position: relative;">
           <input class="fld 2 Z" id="avoid_value_field" placeholder="" >
           <label class="lab fix" for="avoid_value_field" >固定値</label>
@@ -199,19 +210,171 @@
     
     </div>
 
+    <div id="tab_magic" class="tab-content">
+      <div class="row">
+        <button class="btn 1" onclick="magic_save('file')">魔力セーブ</button>
+        <button class="btn 1" onclick="magic_load('file')">魔力ロード</button>
+      </div>
+
+      <div class="row">
+        <button class="btn 1" onclick="magic_show()">表示/コピー</button>
+        <div>
+          <input class="chk 1" type="checkbox"  id="magic_enable_separate"> 個別出力
+        </div>
+      </div>
+
+      <p id="magic_text" class="text">　</P>
+
+      <hr>
+      <p style="margin:20px 0px"></p>
+      <div class="row change">
+        <div id="magic_buttons"></div>
+      </div>      
+      <div class="row">
+        <div class="row part" style="position: relative;">
+          <input id="magic_name_field"  class="fld 2" placeholder="">
+          <label class="lab weapon" for="magic_name_field">技能名等</label>
+        </div>        
+        <div class="row part" style="position: relative;">
+          <input class="fld 2 Z" id="magic_value_field" placeholder="" >
+          <label class="lab fix" for="magic_value_field" >固定値</label>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row">
+        <button class="btn 3" onclick="magic_add_field()">+</button>
+        <button class="btn 3" onclick="magic_remove_field()">-</button>
+      </div>
+        <div class="field_index field-2">
+        <div>効果名</div>
+        <div>効果</div>
+      </div>
+
+      <div id="magic_fields" class="buff_field"></div>
+    
+    </div>
+
+    <div id="tab_life_res" class="tab-content">
+      <div class="row">
+        <button class="btn 1" onclick="life_res_save('file')">生命抵抗セーブ</button>
+        <button class="btn 1" onclick="life_res_load('file')">生命抵抗ロード</button>
+      </div>
+
+      <div class="row">
+        <button class="btn 1" onclick="life_res_show()">表示/コピー</button>
+        <div>
+          <input class="chk 1" type="checkbox"  id="life_res_enable_separate"> 個別出力
+        </div>
+      </div>
+
+      <p id="life_res_text" class="text">　</P>
+
+      <hr>
+      <p style="margin:20px 0px"></p>
+      <div class="row change">
+        <div id="life_res_buttons"></div>
+      </div>      
+      <div class="row">
+        <div class="row part" style="position: relative;">
+          <input id="life_res_name_field"  class="fld 2" placeholder="">
+          <label class="lab weapon" for="life_res_name_field">キャラ等</label>
+        </div>        
+        <div class="row part" style="position: relative;">
+          <input class="fld 2 Z" id="life_res_value_field" placeholder="" >
+          <label class="lab fix" for="life_res_value_field" >固定値</label>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row">
+        <button class="btn 3" onclick="life_res_add_field()">+</button>
+        <button class="btn 3" onclick="life_res_remove_field()">-</button>
+      </div>
+        <div class="field_index field-2">
+        <div>効果名</div>
+        <div>効果</div>
+      </div>
+
+      <div id="life_res_fields" class="buff_field"></div>
+    
+    </div>
+
+    <div id="tab_spirit_res" class="tab-content">
+      <div class="row">
+        <button class="btn 1" onclick="spirit_res_save('file')">精神抵抗セーブ</button>
+        <button class="btn 1" onclick="spirit_res_load('file')">精神抵抗ロード</button>
+      </div>
+
+      <div class="row">
+        <button class="btn 1" onclick="spirit_res_show()">表示/コピー</button>
+        <div>
+          <input class="chk 1" type="checkbox"  id="spirit_res_enable_separate"> 個別出力
+        </div>
+      </div>
+
+      <p id="spirit_res_text" class="text">　</P>
+
+      <hr>
+      <p style="margin:20px 0px"></p>
+      <div class="row change">
+        <div id="spirit_res_buttons"></div>
+      </div>      
+      <div class="row">
+        <div class="row part" style="position: relative;">
+          <input id="spirit_res_name_field"  class="fld 2" placeholder="">
+          <label class="lab weapon" for="spirit_res_name_field">キャラ等</label>
+        </div>        
+        <div class="row part" style="position: relative;">
+          <input class="fld 2 Z" id="spirit_res_value_field" placeholder="" >
+          <label class="lab fix" for="spirit_res_value_field" >固定値</label>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row">
+        <button class="btn 3" onclick="spirit_res_add_field()">+</button>
+        <button class="btn 3" onclick="spirit_res_remove_field()">-</button>
+      </div>
+        <div class="field_index field-2">
+        <div>効果名</div>
+        <div>効果</div>
+      </div>
+
+      <div id="spirit_res_fields" class="buff_field"></div>
+    
+    </div>
+
     <div id="tab_save" class="tab-content">
       ファイルからセーブ・ロード
-      <div class="row">
-        <button class="btn 1" onclick="damage_save('file')">ダメージセーブ</button>
-        <button class="btn 1" onclick="damage_load('file')">ダメージロード</button>
-      </div>
-      <div class="row">
-        <button class="btn 1" onclick="hit_save('file')">命中セーブ</button>
-        <button class="btn 1" onclick="hit_load('file')">命中ロード</button>
-      </div>
-      <div class="row">
-        <button class="btn 1" onclick="avoid_save('file')">回避セーブ</button>
-        <button class="btn 1" onclick="avoid_load('file')">回避ロード</button>
+      <div class="file_saves">
+        <div class="row">
+          <button class="btn 1" onclick="damage_save('file')">ダメージセーブ</button>
+          <button class="btn 1" onclick="damage_load('file')">ダメージロード</button>
+        </div>
+        <div class="row">
+          <button class="btn 1" onclick="hit_save('file')">命中セーブ</button>
+          <button class="btn 1" onclick="hit_load('file')">命中ロード</button>
+        </div>
+        <div class="row">
+          <button class="btn 1" onclick="avoid_save('file')">回避セーブ</button>
+          <button class="btn 1" onclick="avoid_load('file')">回避ロード</button>
+        </div>
+        <div class="row">
+          <button class="btn 1" onclick="magic_save('file')">魔力セーブ</button>
+          <button class="btn 1" onclick="magic_load('file')">魔力ロード</button>
+        </div>
+        <div class="row">
+          <button class="btn 1" onclick="life_res_save('file')">生命抵抗セーブ</button>
+          <button class="btn 1" onclick="life_res_load('file')">生命抵抗ロード</button>
+        </div>
+        <div class="row">
+          <button class="btn 1" onclick="spirit_res_save('file')">精神抵抗セーブ</button>
+          <button class="btn 1" onclick="spirit_res_load('file')">精神抵抗ロード</button>
+        </div>                  
       </div>
       <br>
       <div class="row">
@@ -227,6 +390,11 @@
           <button class="btn 2" onclick="avoid_save('text')">回避セーブ</button>
           
         
+        </div>
+        <div class="row">
+          <button class="btn 2" onclick="magic_save('text')">魔力セーブ</button>
+          <button class="btn 2" onclick="life_res_save('text')">生命抵抗セーブ</button>
+          <button class="btn 2" onclick="spirit_res_save('text')">精神抵抗セーブ</button>
         </div>
         <div class="row">
           <button class="btn 2" onclick="all_save('text')">全体セーブ</button>
@@ -245,7 +413,7 @@
     <div id="tab_hint" class="tab-content">
       <div class="hint">
         <p class="headline">セーブ・ロードについて</p>
-        　ダメージ、命中、回避タブについて、個別にセーブ・ロードできます。<br>
+        　各タブについて、個別にセーブ・ロードできます。<br>
         　異なる種類のセーブデータはロードできません。<br>
         <br>
         　データ管理タブから、すべてのタブをまとめてセーブ・ロードできます。<br>
@@ -258,17 +426,20 @@
           ※ファイルからのセーブ・ロードは、一部ブラウザ(safari、firefoxなど)では対応していません。テキストからのセーブ・ロードをご利用ください。
         <hr>
         <p class="headline">入力欄について</p>
-        　武器名には、武器名を入力します。威力値・クリティカル値・固定値・命中力・回避力の入力欄には、バフを含んでいない場合の値を入力します。<br>
+        　武器名・技能名等・キャラ名等には、それぞれの名前を入力します。<br>
+        　威力値・クリティカル値・固定値・命中力・回避力・魔力・生命抵抗力・精神抵抗力の入力欄には、バフを含んでいない場合の値を入力します。<br>
         <br>
         ・敵防護点あり:チェックを入れると敵防護点の欄が出現し、敵防護点を含めた出力ができます。<br>
         ・半減:ダメージを半減します。(攻撃魔法の抵抗成功時など)<br>
-        ・クリティカル無し:クリティカル値が13となり、クリティカルが発生しなくなります。<br><br>
-        　ダメージ、命中では、1~5のボタンで武器を切り替えることができます
+        ・クリティカル無し:クリティカル値が13となり、クリティカルが発生しなくなります。<br>
+        ・2d6で出力：2d6+固定値の形で出力されます。固定値以外のステータス・バフは無視されます。<br>
+        <br>
+        　各タブでは、1~5のボタンで武器を切り替えることができます
         <hr>
         <p class="headline">バフ枠・ダイス種類について</p>
         　各タブの+と-で、バフ枠を増減できます。<br>効果名にバフの名前を、効果に数値の変動量、ダイス効果(ダメージのみ)に効果の種類を入力します。チェックボックスで、バフの有効化、無効化を切り替えられます。<br>
         <br>
-        ・固定値:数値の固定値を増減します。(マッスルベアー、全力攻撃など)<br>・C値増減:クリティカル値が増減します。(かいくぐり、クリティカルキャストなど)<br>・ダイス目増減(継続):威力値の出目が増減します。(必殺攻撃など)<br>・ダイス目増減(初回):威力値が増減します。クリティカル後に適用されません。(クリティカル・レイなど)<br>・ダイス目固定:片方のダイス目を固定します。(薬師道具セットなど)<br>
+        ・固定値:数値の固定値を増減します。(マッスルベアー、全力攻撃など)<br>・C値増減:クリティカル値が増減します。(かいくぐり、クリティカルキャストなど)<br>・ダイス目増減(継続):威力値の出目が増減します。(必殺攻撃など)<br>・ダイス目増減(初回):威力値が増減します。クリティカル後に適用されません。(クリティカル・レイなど)<br>・ダイス目固定:片方のダイス目を固定します。(薬師道具セットなど)<br>・回転で威力値増加：クリティカルの度に威力値が増加します(首切り刀など)<br>
         <br>
         　上矢印のボタン・下矢印でバフ欄を入れ替えられます。<br>
         <hr>
@@ -277,8 +448,9 @@
         <br>
         ・個別出力:固定値・C値・命中力・回避力を、合算して出力する(例:2d6+6)か、個別に出力する(例:2d6+5+1+1-1)か選択できます<br>
         <hr>
-        SW2.5 Dice Buff Helper web　　ver1.2.0<br>
+        SW2.5 Dice Buff Helper web　　ver2.0.0<br>
         <br>
+        2026/12/07 ver2.0.0 回転による威力値上昇(r)に対応。ダメージを2d6で出力できるように。回避タブでも切り替えれるように。魔力、生命抵抗、精神抵抗タブを実装。バグ修正。<br>
         2026/06/06 ver1.2.0 新セーブフォーマットに変更(旧フォーマットと互換性あり)。ダメージと命中で武器を切り替えられるようにしました。命中の武器名の入力欄を追加。バグ修正。<br>
         2026/04/17 ver1.1.0 公開<br>
         <br>
@@ -306,6 +478,10 @@ Id("lab_defence").style.visibility="hidden"
 var damage_field_count=0
 var hit_field_count=0;
 var avoid_field_count=0;
+var magic_field_count=0;
+var life_res_field_count=0;
+var spirit_res_field_count=0;
+
 
 var now_tab="damage";
 
@@ -314,14 +490,25 @@ const list_count=5;
 let weapon_state = 0;
 let hit_state = 0;
 let avoid_state=0;
+let magic_state=0;
+let life_res_state=0;
+let spirit_res_state=0;
 const weaponContainer = Id("weapon_buttons");
 const hitContainer = Id("hit_buttons");
+const avoidContainer = Id("avoid_buttons");
+const magicContainer = Id("magic_buttons");
+const liferesContainer = Id("life_res_buttons");
+const spiritresContainer = Id("spirit_res_buttons");
 
 
 function renderButtons() {
 
   weaponContainer.innerHTML = "";
   hitContainer.innerHTML = "";
+  avoidContainer.innerHTML = "";
+  magicContainer.innerHTML = "";
+  liferesContainer.innerHTML= "";
+  spiritresContainer.innerHTML= "";
 
   button_class="btn change";
   for (let i = 0; i < list_count; i++) {
@@ -352,6 +539,59 @@ function renderButtons() {
       hitBtn.onclick = () => change_hit(i);
 
       hitContainer.appendChild(hitBtn);
+
+      // avoid button
+      const avoidBtn = document.createElement("button");
+      avoidBtn.textContent = i + 1;
+      avoidBtn.className = button_class;
+
+      if (avoid_state === i) {
+          avoidBtn.classList.add("active");
+      }
+
+      avoidBtn.onclick = () => change_avoid(i);
+
+      avoidContainer.appendChild(avoidBtn);      
+      
+      // magic button
+      const magicBtn = document.createElement("button");
+      magicBtn.textContent = i + 1;
+      magicBtn.className = button_class;
+
+      if (magic_state === i) {
+          magicBtn.classList.add("active");
+      }
+
+      magicBtn.onclick = () => change_magic(i);
+
+      magicContainer.appendChild(magicBtn);      
+
+      // life_res button
+      const liferesBtn = document.createElement("button");
+      liferesBtn.textContent = i + 1;
+      liferesBtn.className = button_class;
+
+      if (life_res_state === i) {
+          liferesBtn.classList.add("active");
+      }
+
+      liferesBtn.onclick = () => change_life_res(i);
+
+      liferesContainer.appendChild(liferesBtn);      
+
+// spirit_res button
+      const spiritresBtn = document.createElement("button");
+      spiritresBtn.textContent = i + 1;
+      spiritresBtn.className = button_class;
+
+      if (spirit_res_state === i) {
+          spiritresBtn.classList.add("active");
+      }
+
+      spiritresBtn.onclick = () => change_spirit_res(i);
+
+      spiritresContainer.appendChild(spiritresBtn);      
+
   }
 }
 
@@ -377,8 +617,19 @@ function showTab(tabId,btn) {
     Id("avoid_enable_separate").checked=Id(now_tab+"_enable_separate").checked;
     now_tab="avoid"
   }
+    if(tabId=="tab_magic"){
+    Id("magic_enable_separate").checked=Id(now_tab+"_enable_separate").checked;
+    now_tab="magic"
+  }
+    if(tabId=="tab_life_res"){
+    Id("life_res_enable_separate").checked=Id(now_tab+"_enable_separate").checked;
+    now_tab="life_res"
+  }
+    if(tabId=="tab_spirit_res"){
+    Id("spirit_res_enable_separate").checked=Id(now_tab+"_enable_separate").checked;
+    now_tab="spirit_res"  
+  }
 }
-
 showTab("tab_damage",null);
 Id("damage_tab-btn").classList.add("active")
 
@@ -506,6 +757,7 @@ function damage_total(){
 
   var name_all=[]
   var dice_temporary_mod=dice_first_mod=dice_value_fix=0;
+  var dice_critical_boost=0
   if(separate_flag==true){
     var fix_mod=critical_mod="";
   }
@@ -568,12 +820,15 @@ function damage_total(){
       if(type==5){
         dice_value_mod+=Number(effect);
       }
+      if(type==6){
+        dice_critical_boost+=Number(effect);
+      }      
     }
   }
 
   });
-  console.log(name_all,fix_mod,critical_mod,dice_temporary_mod,dice_first_mod,dice_value_fix);
-  return [name_all,fix_mod,critical_mod,dice_temporary_mod,dice_first_mod,dice_value_fix];
+  console.log(name_all,fix_mod,critical_mod,dice_temporary_mod,dice_first_mod,dice_value_fix,dice_critical_boost);
+  return [name_all,fix_mod,critical_mod,dice_temporary_mod,dice_first_mod,dice_value_fix,dice_critical_boost];
 }
 
 function damage_show(e){
@@ -581,6 +836,8 @@ function damage_show(e){
   const separate_flag=Id("damage_enable_separate").checked;
   const enemy_defence_flag=Id("enable_enemy_defence").checked;
   const no_critical_flag=Id("enable_no_critical").checked;
+  const mode_2d6_flag=Id("enable_mode_2d6").checked;
+
   var weapon_name=Id("weapon_name_field").value;
   if (!weapon_name.startsWith("〈") &&!weapon_name.endsWith("〉")){
     weapon_name="〈"+weapon_name+"〉";
@@ -605,7 +862,7 @@ function damage_show(e){
     half="h"
   }
 
-  var [name_all,fix_mod,critical_mod,dice_temporary_mod,dice_first_mod,dice_value_fix]=damage_total();
+  var [name_all,fix_mod,critical_mod,dice_temporary_mod,dice_first_mod,dice_value_fix,dice_critical_boost]=damage_total();
 
   
   const impact=impact_value;
@@ -649,6 +906,16 @@ function damage_show(e){
     dice_first_mod="";
   }
 
+  if (dice_critical_boost>0){
+    dice_critical_boost="r+"+String(dice_critical_boost);
+  }
+  else if (dice_critical_boost<0){
+    dice_critical_boost="r"+String(dice_critical_boost);
+  }
+  else{
+    dice_critical_boost="";
+  }
+
   effect_name_all=name_all;
 
   var enemy_defence_text="";
@@ -680,8 +947,12 @@ function damage_show(e){
     else
       fix_plus_minus=""
     }
-    
-  text=half+"k"+impact+"[("+critical+")]"+fix_plus_minus+fix+dice_temporary_mod+dice_first_mod+" ダメージ"+enemy_defence_text+"／"+weapon_name+" "+effect_name_all;
+  if(mode_2d6_flag==false){  
+  text=half+"k"+impact+"[("+critical+")]"+fix_plus_minus+fix+dice_temporary_mod+dice_first_mod+dice_critical_boost+" ダメージ"+enemy_defence_text+"／"+weapon_name+" "+effect_name_all;
+  }
+  else if (mode_2d6_flag==true){
+  text="2d6"+fix_plus_minus+fix+" ダメージ"+enemy_defence_text+"／"+weapon_name+" "+effect_name_all;
+  }
   Id("damage_text").textContent=text;
   copy_to_clipboard(e,text)
   notify("Copied to clipboard!");
@@ -809,6 +1080,10 @@ async function damage_load(mode){
         effect_count=data.effects.length;
         console.log(effect_count);
 
+        for(let i= 1;i<=effect_count;i++){
+          damage_remove_field()
+        }
+
         for(let i=1;i<=effect_count;i++){
           damage_add_field();
           //Id("damage_felds.row[i]").value
@@ -818,6 +1093,7 @@ async function damage_load(mode){
           Id("damage_select_"+i).value=data.effects[i-1].type;
           Id("damage_enable_"+i).checked=data.effects[i-1].enabled;
       } 
+      notify("Load complete!");
    }
    else{
     notify("ERROR：Format error!");
@@ -887,12 +1163,16 @@ function damage_add_field(){
   opt5.value = "5";
   opt5.textContent = "ダイス目固定 sf";
 
+  const opt6 = document.createElement("option");
+  opt6.value = "6";
+  opt6.textContent = "回転で威力値増加 r";
 
   select.appendChild(opt1);
   select.appendChild(opt2);
   select.appendChild(opt3);
   select.appendChild(opt4);
   select.appendChild(opt5);
+  select.appendChild(opt6);
 
   // チェックボックス
   const enable= document.createElement("input");
@@ -1177,6 +1457,10 @@ async function hit_load(mode){
         effect_count=data.effects.length;
         console.log(effect_count);
 
+        for(let i= 1;i<=effect_count;i++){
+          hit_remove_field()
+        }
+
         for(let i=1;i<=effect_count;i++){
         hit_add_field();
           //Id("damage_felds.row[i]").value
@@ -1352,6 +1636,8 @@ function avoid_show(e){
 
   const separate_flag=Id("avoid_enable_separate").checked;
 
+  var avoid_name=Id("avoid_name_field").value;
+
   var fix_value=Id("avoid_value_field").value;
   if(fix_value===""||Number.isNaN(fix_value)){
     fix_value=0
@@ -1388,7 +1674,7 @@ function avoid_show(e){
       fix_plus_minus=""
     }
   
-    text="2d6"+fix_plus_minus+fix+" 回避力／"+effect_name_all;
+    text="2d6"+fix_plus_minus+fix+" 回避力／"+avoid_name+" "+effect_name_all;
     Id("avoid_text").textContent=text;
     copy_to_clipboard(e,text)
     notify("Copied to clipboard!");
@@ -1412,6 +1698,7 @@ function avoid_save(mode){
   }
   for(let i=0;i<list_count;i++){
     data.avoid_list.push({
+        "avoid_name":avoid_name_list[i],
         "avoid_fix":avoid_fix_list[i],
     })}
   data=JSON.stringify(data,null,2);
@@ -1474,14 +1761,20 @@ async function avoid_load(mode){
       }
       else if(data.format==2){
         for(i=0;i<data.avoid_list.length;i++){
+            avoid_name_list[i]=data["avoid_list"][i]["avoid_name"]          
             avoid_fix_list[i]=data["avoid_list"][i]["avoid_fix"]        
         }
         
         avoid_state=0
+        Id("avoid_name_field").value=avoid_name_list[0]
         Id("avoid_value_field").value=avoid_fix_list[0]
         
         effect_count=data.effects.length;
         console.log(effect_count);
+
+        for(let i= 1;i<=effect_count;i++){
+          avoid_remove_field()
+        }
 
         for(let i=1;i<=effect_count;i++){
         avoid_add_field();
@@ -1587,14 +1880,16 @@ function avoid_remove_field(){
   console.log(avoid_field_count)
 }
 
+avoid_name_list=[]
 avoid_fix_list=[]
 for(i=0;i<list_count;i++){
-    avoid_fix_list.push("")
+  avoid_name_list.push("")
+  avoid_fix_list.push("")
 }
 function change_avoid(id) {
   console.log(avoid_state,id)
-  //hit_name_list[hit_state]=Id("hit_name_field").value
-  //Id("hit_name_field").value=hit_name_list[id]
+  avoid_name_list[avoid_state]=Id("avoid_name_field").value
+  Id("avoid_name_field").value=avoid_name_list[id]
 
   avoid_fix_list[avoid_state]=Id("avoid_value_field").value
   Id("avoid_value_field").value=avoid_fix_list[id]
@@ -1604,6 +1899,947 @@ function change_avoid(id) {
 }
 ////////////////////////
 
+function magic_total(){
+   const separate_flag=Id("magic_enable_separate").checked;
+
+  var name_all=[]
+  
+  if(separate_flag==true){
+    var fix_mod="";
+  }
+  else{
+    var fix_mod=0;
+  }
+
+  if(magic_field_count<1){
+    console.log(fix_mod)
+    return [name_all,fix_mod];
+  }
+  const rows = document.querySelectorAll("#magic_row");
+  rows.forEach(row => {
+    const inputs = row.querySelectorAll("input, select");
+
+    name= inputs[0].value,
+    effect=inputs[1].value,
+    enable= inputs[2].checked
+    
+    //console.log(name,effect,type,enable);
+    if(enable==true){
+      name_all+=" "+[String(name)];
+      if(!(effect=="-"||effect=="")){
+      if(separate_flag==true){
+        if(Number(effect)>=0){
+          fix_mod+="+"+String(effect);
+        }
+        else{
+          fix_mod+=String(effect);
+        }
+      }
+      else{
+        fix_mod+=Number(effect);
+      }
+    }
+  }
+  });
+  console.log(name_all,fix_mod);
+  return [name_all,fix_mod];
+
+}
+
+function magic_show(e){
+
+  const separate_flag=Id("magic_enable_separate").checked;
+
+  var magic_name=Id("magic_name_field").value;
+
+  var fix_value=Id("magic_value_field").value;
+  if(fix_value===""||Number.isNaN(fix_value)){
+    fix_value=0
+  }
+
+  var [name_all,fix_mod]=magic_total();
+
+  if(separate_flag==true){
+    fix=String(fix_value)+String(fix_mod);
+  }
+  else{
+    fix=Number(fix_value)+Number(fix_mod);
+  }
+  
+  effect_name_all=name_all;
+
+  var enemy_defence_text=""; 
+
+  fix_plus_minus=""
+  mod_plus_minus=""
+  if (separate_flag==true){
+    if (fix.startsWith("-")){
+      fix_plus_minus=""
+    }
+    else{
+      fix_plus_minus="+"
+    }
+  }
+  else{
+    if (fix>=0){
+      fix_plus_minus="+"
+    }
+    else
+      fix_plus_minus=""
+    }
+  
+    text="2d6"+fix_plus_minus+fix+" 魔力／"+magic_name+" "+effect_name_all;
+    Id("magic_text").textContent=text;
+    copy_to_clipboard(e,text)
+    notify("Copied to clipboard!");
+  }
+
+function magic_save(mode){
+  magic_fix_list[magic_state]=Id("magic_value_field").value
+  var data={format:2,
+            save_type:"magic",
+            fix_value:Id("magic_value_field").value,
+            effects:[],
+            magic_list:[]
+          }
+  
+  for(let i=1;i<=magic_field_count;i++){
+    data.effects.push({
+        effect_name:Id("magic_effect_name_"+i).value,
+        effect:Id("magic_effect_"+i).value,
+        enabled:Id("magic_enable_"+i).checked
+    })
+  }
+  for(let i=0;i<list_count;i++){
+    data.magic_list.push({
+        "magic_name":magic_name_list[i],
+        "magic_fix":magic_fix_list[i],
+    })}
+  data=JSON.stringify(data,null,2);
+  if(mode=="file"){
+  const blob=new Blob([data],{type:"application/json"})
+
+  const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = "SW2.5dbh_magic.json"; // ファイル名
+    
+    // 5. リンクを自動クリックしてダウンロード開始
+    document.body.appendChild(a);
+    a.click();
+    
+    // 6. 後片付け
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+  else if(mode=="text"){
+    Id("data_field").value=data;
+  }
+    notify("Copied to clipboard!");
+
+}
+async function magic_load(mode){
+  try{
+    if(mode=="file"){
+    data=JSON.parse(await handle_load_file());
+    }
+    else if(mode=="text"){
+    data=JSON.parse(Id("data_field").value);
+    }
+    console.log(data);
+    if(!("format" in data)){
+      data.format=1
+    }
+    if(data.save_type=="magic"){
+      if(data.format==1){
+        const tem_count=magic_field_count
+        for(let i=0;i<tem_count;i++){
+          magic_remove_field()
+        }
+
+        Id("magic_value_field").value=data.fix_value;
+
+        effect_count=data.effects.length;
+        console.log(effect_count);
+
+        for(let i=1;i<=effect_count;i++){
+        magic_add_field();
+          //Id("damage_felds.row[i]").value
+          
+          Id("magic_effect_name_"+i).value=data.effects[i-1].effect_name;
+          Id("magic_effect_"+i).value=data.effects[i-1].effect;
+          Id("magic_enable_"+i).checked=data.effects[i-1].enabled;
+
+        }
+        notify("Load complete!");
+      }
+      else if(data.format==2){
+        for(i=0;i<data.magic_list.length;i++){
+            magic_name_list[i]=data["magic_list"][i]["magic_name"]          
+            magic_fix_list[i]=data["magic_list"][i]["magic_fix"]        
+        }
+        
+        magic_state=0
+        Id("magic_name_field").value=magic_name_list[0]
+        Id("magic_value_field").value=magic_fix_list[0]
+        
+        effect_count=data.effects.length;
+        console.log(effect_count);
+
+        for(let i= 1;i<=effect_count;i++){
+          magic_remove_field()
+        }
+        
+        for(let i=1;i<=effect_count;i++){
+        magic_add_field();
+          //Id("damage_felds.row[i]").value
+          
+          Id("magic_effect_name_"+i).value=data.effects[i-1].effect_name;
+          Id("magic_effect_"+i).value=data.effects[i-1].effect;
+          Id("magic_enable_"+i).checked=data.effects[i-1].enabled;
+
+        }
+        notify("Load complete!");
+      }
+      else{
+        notify("ERROR：Format error!");
+      }
+    }
+    else{
+      console.log("not magic")
+      notify("ERROR：Not a magic file!");
+    }
+
+
+  }
+  catch(err){
+    console.log(err)
+    notify("ERROR：Loading error!")
+  } 
+  renderButtons()
+}
+
+function magic_add_field(){
+
+  magic_field_count++;
+  console.log(magic_field_count)
+  const row = document.createElement("div");
+  row.className = "table field-2";
+  row.id = "magic_row";
+
+  // テキスト
+  const text = document.createElement("input");
+  text.type = "text";
+  text.placeholder = "効果名";
+  text.className="fld 3";
+  text.id="magic_effect_name_"+magic_field_count;
+
+  // 数値
+  const effect = document.createElement("input");
+  effect.type = "effect";
+  effect.placeholder = "効果";
+  effect.className="fld 3 Z";
+  effect.id="magic_effect_"+magic_field_count;
+
+  
+  // チェックボックス
+  const enable= document.createElement("input");
+  enable.type = "checkbox";
+  enable.className="chk 3";
+  enable.id="magic_enable_"+magic_field_count;
+
+    const button_up=document.createElement("button");
+  button_up.innerText = "↑";
+  button_up.className="btn 3";
+  button_up.onclick=function(e) {
+  const row = e.target.parentElement;
+  const prev = row.previousElementSibling;
+
+  if (prev) {
+    row.parentNode.insertBefore(row, prev);
+  }
+};
+
+const button_down=document.createElement("button");
+  button_down.innerText = "↓";
+  button_down.className="btn 3";
+  button_down.onclick=function(e) {
+  const row = e.target.parentElement;
+  const next = row.nextElementSibling;
+
+  if (next) {
+    row.parentNode.insertBefore(next, row);
+  }
+};
+
+  // まとめる
+  row.appendChild(text);
+  row.appendChild(effect);
+  row.appendChild(enable);
+  row.append(button_up)
+  row.append(button_down)
+
+  Id("magic_fields").appendChild(row);
+}
+
+function magic_remove_field(){
+  const container = Id("magic_fields");
+
+  if (container.lastChild) {
+    container.removeChild(container.lastElementChild);
+  }
+  if(magic_field_count>0){
+    magic_field_count--
+  }
+  console.log(magic_field_count)
+}
+
+magic_name_list=[]
+magic_fix_list=[]
+for(i=0;i<list_count;i++){
+  magic_name_list.push("")
+  magic_fix_list.push("")
+}
+function change_magic(id) {
+  console.log(magic_state,id)
+  magic_name_list[magic_state]=Id("magic_name_field").value
+  Id("magic_name_field").value=magic_name_list[id]
+
+  magic_fix_list[magic_state]=Id("magic_value_field").value
+  Id("magic_value_field").value=magic_fix_list[id]
+  magic_state=id
+
+  renderButtons();
+}
+////////////////////////                               
+
+function life_res_total(){
+   const separate_flag=Id("life_res_enable_separate").checked;
+
+  var name_all=[]
+  
+  if(separate_flag==true){
+    var fix_mod="";
+  }
+  else{
+    var fix_mod=0;
+  }
+
+  if(life_res_field_count<1){
+    console.log(fix_mod)
+    return [name_all,fix_mod];
+  }
+  const rows = document.querySelectorAll("#life_res_row");
+  rows.forEach(row => {
+    const inputs = row.querySelectorAll("input, select");
+
+    name= inputs[0].value,
+    effect=inputs[1].value,
+    enable= inputs[2].checked
+    
+    //console.log(name,effect,type,enable);
+    if(enable==true){
+      name_all+=" "+[String(name)];
+      if(!(effect=="-"||effect=="")){
+      if(separate_flag==true){
+        if(Number(effect)>=0){
+          fix_mod+="+"+String(effect);
+        }
+        else{
+          fix_mod+=String(effect);
+        }
+      }
+      else{
+        fix_mod+=Number(effect);
+      }
+    }
+  }
+  });
+  console.log(name_all,fix_mod);
+  return [name_all,fix_mod];
+
+}
+
+function life_res_show(e){
+
+  const separate_flag=Id("life_res_enable_separate").checked;
+
+  var life_res_name=Id("life_res_name_field").value;
+
+  var fix_value=Id("life_res_value_field").value;
+  if(fix_value===""||Number.isNaN(fix_value)){
+    fix_value=0
+  }
+
+  var [name_all,fix_mod]=life_res_total();
+
+  if(separate_flag==true){
+    fix=String(fix_value)+String(fix_mod);
+  }
+  else{
+    fix=Number(fix_value)+Number(fix_mod);
+  }
+  
+  effect_name_all=name_all;
+
+  var enemy_defence_text=""; 
+
+  fix_plus_minus=""
+  mod_plus_minus=""
+  if (separate_flag==true){
+    if (fix.startsWith("-")){
+      fix_plus_minus=""
+    }
+    else{
+      fix_plus_minus="+"
+    }
+  }
+  else{
+    if (fix>=0){
+      fix_plus_minus="+"
+    }
+    else
+      fix_plus_minus=""
+    }
+  
+    text="2d6"+fix_plus_minus+fix+" 生命抵抗力／"+life_res_name+" "+effect_name_all;
+    Id("life_res_text").textContent=text;
+    copy_to_clipboard(e,text)
+    notify("Copied to clipboard!");
+  }
+
+function life_res_save(mode){
+  life_res_fix_list[life_res_state]=Id("life_res_value_field").value
+  var data={format:2,
+            save_type:"life_res",
+            fix_value:Id("life_res_value_field").value,
+            effects:[],
+            life_res_list:[]
+          }
+  
+  for(let i=1;i<=life_res_field_count;i++){
+    data.effects.push({
+        effect_name:Id("life_res_effect_name_"+i).value,
+        effect:Id("life_res_effect_"+i).value,
+        enabled:Id("life_res_enable_"+i).checked
+    })
+  }
+  for(let i=0;i<list_count;i++){
+    data.life_res_list.push({
+        "life_res_name":life_res_name_list[i],
+        "life_res_fix":life_res_fix_list[i],
+    })}
+  data=JSON.stringify(data,null,2);
+  if(mode=="file"){
+  const blob=new Blob([data],{type:"application/json"})
+
+  const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = "SW2.5dbh_life_res.json"; // ファイル名
+    
+    // 5. リンクを自動クリックしてダウンロード開始
+    document.body.appendChild(a);
+    a.click();
+    
+    // 6. 後片付け
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+  else if(mode=="text"){
+    Id("data_field").value=data;
+  }
+    notify("Copied to clipboard!");
+
+}
+async function life_res_load(mode){
+  try{
+    if(mode=="file"){
+    data=JSON.parse(await handle_load_file());
+    }
+    else if(mode=="text"){
+    data=JSON.parse(Id("data_field").value);
+    }
+    console.log(data);
+    if(!("format" in data)){
+      data.format=1
+    }
+    if(data.save_type=="life_res"){
+      if(data.format==1){
+        const tem_count=life_res_field_count
+        for(let i=0;i<tem_count;i++){
+          life_res_remove_field()
+        }
+
+        Id("life_res_value_field").value=data.fix_value;
+
+        effect_count=data.effects.length;
+        console.log(effect_count);
+
+        for(let i=1;i<=effect_count;i++){
+        life_res_add_field();
+          //Id("damage_felds.row[i]").value
+          
+          Id("life_res_effect_name_"+i).value=data.effects[i-1].effect_name;
+          Id("life_res_effect_"+i).value=data.effects[i-1].effect;
+          Id("life_res_enable_"+i).checked=data.effects[i-1].enabled;
+
+        }
+        notify("Load complete!");
+      }
+      else if(data.format==2){
+        for(i=0;i<data.life_res_list.length;i++){
+            life_res_name_list[i]=data["life_res_list"][i]["life_res_name"]          
+            life_res_fix_list[i]=data["life_res_list"][i]["life_res_fix"]        
+        }
+        
+        life_res_state=0
+        Id("life_res_name_field").value=life_res_name_list[0]
+        Id("life_res_value_field").value=life_res_fix_list[0]
+        
+        effect_count=data.effects.length;
+        console.log(effect_count);
+
+        for(let i= 1;i<=effect_count;i++){
+          life_res_remove_field()
+        }
+
+        for(let i=1;i<=effect_count;i++){
+        life_res_add_field();
+          //Id("damage_felds.row[i]").value
+          
+          Id("life_res_effect_name_"+i).value=data.effects[i-1].effect_name;
+          Id("life_res_effect_"+i).value=data.effects[i-1].effect;
+          Id("life_res_enable_"+i).checked=data.effects[i-1].enabled;
+
+        }
+        notify("Load complete!");
+      }
+      else{
+        notify("ERROR：Format error!");
+      }
+    }
+    else{
+      console.log("not life_res")
+      notify("ERROR：Not a life_res file!");
+    }
+
+
+  }
+  catch(err){
+    console.log(err)
+    notify("ERROR：Loading error!")
+  } 
+  renderButtons()
+}
+
+function life_res_add_field(){
+
+  life_res_field_count++;
+  console.log(life_res_field_count)
+  const row = document.createElement("div");
+  row.className = "table field-2";
+  row.id = "life_res_row";
+
+  // テキスト
+  const text = document.createElement("input");
+  text.type = "text";
+  text.placeholder = "効果名";
+  text.className="fld 3";
+  text.id="life_res_effect_name_"+life_res_field_count;
+
+  // 数値
+  const effect = document.createElement("input");
+  effect.type = "effect";
+  effect.placeholder = "効果";
+  effect.className="fld 3 Z";
+  effect.id="life_res_effect_"+life_res_field_count;
+
+  
+  // チェックボックス
+  const enable= document.createElement("input");
+  enable.type = "checkbox";
+  enable.className="chk 3";
+  enable.id="life_res_enable_"+life_res_field_count;
+
+    const button_up=document.createElement("button");
+  button_up.innerText = "↑";
+  button_up.className="btn 3";
+  button_up.onclick=function(e) {
+  const row = e.target.parentElement;
+  const prev = row.previousElementSibling;
+
+  if (prev) {
+    row.parentNode.insertBefore(row, prev);
+  }
+};
+
+const button_down=document.createElement("button");
+  button_down.innerText = "↓";
+  button_down.className="btn 3";
+  button_down.onclick=function(e) {
+  const row = e.target.parentElement;
+  const next = row.nextElementSibling;
+
+  if (next) {
+    row.parentNode.insertBefore(next, row);
+  }
+};
+
+  // まとめる
+  row.appendChild(text);
+  row.appendChild(effect);
+  row.appendChild(enable);
+  row.append(button_up)
+  row.append(button_down)
+
+  Id("life_res_fields").appendChild(row);
+}
+
+function life_res_remove_field(){
+  const container = Id("life_res_fields");
+
+  if (container.lastChild) {
+    container.removeChild(container.lastElementChild);
+  }
+  if(life_res_field_count>0){
+    life_res_field_count--
+  }
+  console.log(life_res_field_count)
+}
+
+life_res_name_list=[]
+life_res_fix_list=[]
+for(i=0;i<list_count;i++){
+  life_res_name_list.push("")
+  life_res_fix_list.push("")
+}
+function change_life_res(id) {
+  console.log(life_res_state,id)
+  life_res_name_list[life_res_state]=Id("life_res_name_field").value
+  Id("life_res_name_field").value=life_res_name_list[id]
+
+  life_res_fix_list[life_res_state]=Id("life_res_value_field").value
+  Id("life_res_value_field").value=life_res_fix_list[id]
+  life_res_state=id
+
+  renderButtons();
+}
+////////////////////////      
+
+function spirit_res_total(){
+   const separate_flag=Id("spirit_res_enable_separate").checked;
+
+  var name_all=[]
+  
+  if(separate_flag==true){
+    var fix_mod="";
+  }
+  else{
+    var fix_mod=0;
+  }
+
+  if(spirit_res_field_count<1){
+    console.log(fix_mod)
+    return [name_all,fix_mod];
+  }
+  const rows = document.querySelectorAll("#spirit_res_row");
+  rows.forEach(row => {
+    const inputs = row.querySelectorAll("input, select");
+
+    name= inputs[0].value,
+    effect=inputs[1].value,
+    enable= inputs[2].checked
+    
+    //console.log(name,effect,type,enable);
+    if(enable==true){
+      name_all+=" "+[String(name)];
+      if(!(effect=="-"||effect=="")){
+      if(separate_flag==true){
+        if(Number(effect)>=0){
+          fix_mod+="+"+String(effect);
+        }
+        else{
+          fix_mod+=String(effect);
+        }
+      }
+      else{
+        fix_mod+=Number(effect);
+      }
+    }
+  }
+  });
+  console.log(name_all,fix_mod);
+  return [name_all,fix_mod];
+
+}
+
+function spirit_res_show(e){
+
+  const separate_flag=Id("spirit_res_enable_separate").checked;
+
+  var spirit_res_name=Id("spirit_res_name_field").value;
+
+  var fix_value=Id("spirit_res_value_field").value;
+  if(fix_value===""||Number.isNaN(fix_value)){
+    fix_value=0
+  }
+
+  var [name_all,fix_mod]=spirit_res_total();
+
+  if(separate_flag==true){
+    fix=String(fix_value)+String(fix_mod);
+  }
+  else{
+    fix=Number(fix_value)+Number(fix_mod);
+  }
+  
+  effect_name_all=name_all;
+
+  var enemy_defence_text=""; 
+
+  fix_plus_minus=""
+  mod_plus_minus=""
+  if (separate_flag==true){
+    if (fix.startsWith("-")){
+      fix_plus_minus=""
+    }
+    else{
+      fix_plus_minus="+"
+    }
+  }
+  else{
+    if (fix>=0){
+      fix_plus_minus="+"
+    }
+    else
+      fix_plus_minus=""
+    }
+  
+    text="2d6"+fix_plus_minus+fix+" 精神抵抗力／"+spirit_res_name+" "+effect_name_all;
+    Id("spirit_res_text").textContent=text;
+    copy_to_clipboard(e,text)
+    notify("Copied to clipboard!");
+  }
+
+function spirit_res_save(mode){
+  spirit_res_fix_list[spirit_res_state]=Id("spirit_res_value_field").value
+  var data={format:2,
+            save_type:"spirit_res",
+            fix_value:Id("spirit_res_value_field").value,
+            effects:[],
+            spirit_res_list:[]
+          }
+  
+  for(let i=1;i<=spirit_res_field_count;i++){
+    data.effects.push({
+        effect_name:Id("spirit_res_effect_name_"+i).value,
+        effect:Id("spirit_res_effect_"+i).value,
+        enabled:Id("spirit_res_enable_"+i).checked
+    })
+  }
+  for(let i=0;i<list_count;i++){
+    data.spirit_res_list.push({
+        "spirit_res_name":spirit_res_name_list[i],
+        "spirit_res_fix":spirit_res_fix_list[i],
+    })}
+  data=JSON.stringify(data,null,2);
+  if(mode=="file"){
+  const blob=new Blob([data],{type:"application/json"})
+
+  const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = "SW2.5dbh_spirit_res.json"; // ファイル名
+    
+    // 5. リンクを自動クリックしてダウンロード開始
+    document.body.appendChild(a);
+    a.click();
+    
+    // 6. 後片付け
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+  else if(mode=="text"){
+    Id("data_field").value=data;
+  }
+    notify("Copied to clipboard!");
+
+}
+async function spirit_res_load(mode){
+  try{
+    if(mode=="file"){
+    data=JSON.parse(await handle_load_file());
+    }
+    else if(mode=="text"){
+    data=JSON.parse(Id("data_field").value);
+    }
+    console.log(data);
+    if(!("format" in data)){
+      data.format=1
+    }
+    if(data.save_type=="spirit_res"){
+      if(data.format==1){
+        const tem_count=spirit_res_field_count
+        for(let i=0;i<tem_count;i++){
+          spirit_res_remove_field()
+        }
+
+        Id("spirit_res_value_field").value=data.fix_value;
+
+        effect_count=data.effects.length;
+        console.log(effect_count);
+
+        for(let i=1;i<=effect_count;i++){
+        spirit_res_add_field();
+          //Id("damage_felds.row[i]").value
+          
+          Id("spirit_res_effect_name_"+i).value=data.effects[i-1].effect_name;
+          Id("spirit_res_effect_"+i).value=data.effects[i-1].effect;
+          Id("spirit_res_enable_"+i).checked=data.effects[i-1].enabled;
+
+        }
+        notify("Load complete!");
+      }
+      else if(data.format==2){
+        for(i=0;i<data.spirit_res_list.length;i++){
+            spirit_res_name_list[i]=data["spirit_res_list"][i]["spirit_res_name"]          
+            spirit_res_fix_list[i]=data["spirit_res_list"][i]["spirit_res_fix"]        
+        }
+        
+        spirit_res_state=0
+        Id("spirit_res_name_field").value=spirit_res_name_list[0]
+        Id("spirit_res_value_field").value=spirit_res_fix_list[0]
+        
+        effect_count=data.effects.length;
+        console.log(effect_count);
+
+        for(let i= 1;i<=effect_count;i++){
+          spirit_res_remove_field()
+        }
+
+        for(let i=1;i<=effect_count;i++){
+        spirit_res_add_field();
+          //Id("damage_felds.row[i]").value
+          
+          Id("spirit_res_effect_name_"+i).value=data.effects[i-1].effect_name;
+          Id("spirit_res_effect_"+i).value=data.effects[i-1].effect;
+          Id("spirit_res_enable_"+i).checked=data.effects[i-1].enabled;
+
+        }
+        notify("Load complete!");
+      }
+      else{
+        notify("ERROR：Format error!");
+      }
+    }
+    else{
+      console.log("not spirit_res")
+      notify("ERROR：Not a spirit_res file!");
+    }
+
+
+  }
+  catch(err){
+    console.log(err)
+    notify("ERROR：Loading error!")
+  } 
+  renderButtons()
+}
+
+function spirit_res_add_field(){
+
+  spirit_res_field_count++;
+  console.log(spirit_res_field_count)
+  const row = document.createElement("div");
+  row.className = "table field-2";
+  row.id = "spirit_res_row";
+
+  // テキスト
+  const text = document.createElement("input");
+  text.type = "text";
+  text.placeholder = "効果名";
+  text.className="fld 3";
+  text.id="spirit_res_effect_name_"+spirit_res_field_count;
+
+  // 数値
+  const effect = document.createElement("input");
+  effect.type = "effect";
+  effect.placeholder = "効果";
+  effect.className="fld 3 Z";
+  effect.id="spirit_res_effect_"+spirit_res_field_count;
+
+  
+  // チェックボックス
+  const enable= document.createElement("input");
+  enable.type = "checkbox";
+  enable.className="chk 3";
+  enable.id="spirit_res_enable_"+spirit_res_field_count;
+
+    const button_up=document.createElement("button");
+  button_up.innerText = "↑";
+  button_up.className="btn 3";
+  button_up.onclick=function(e) {
+  const row = e.target.parentElement;
+  const prev = row.previousElementSibling;
+
+  if (prev) {
+    row.parentNode.insertBefore(row, prev);
+  }
+};
+
+const button_down=document.createElement("button");
+  button_down.innerText = "↓";
+  button_down.className="btn 3";
+  button_down.onclick=function(e) {
+  const row = e.target.parentElement;
+  const next = row.nextElementSibling;
+
+  if (next) {
+    row.parentNode.insertBefore(next, row);
+  }
+};
+
+  // まとめる
+  row.appendChild(text);
+  row.appendChild(effect);
+  row.appendChild(enable);
+  row.append(button_up)
+  row.append(button_down)
+
+  Id("spirit_res_fields").appendChild(row);
+}
+
+function spirit_res_remove_field(){
+  const container = Id("spirit_res_fields");
+
+  if (container.lastChild) {
+    container.removeChild(container.lastElementChild);
+  }
+  if(spirit_res_field_count>0){
+    spirit_res_field_count--
+  }
+  console.log(spirit_res_field_count)
+}
+
+spirit_res_name_list=[]
+spirit_res_fix_list=[]
+for(i=0;i<list_count;i++){
+  spirit_res_name_list.push("")
+  spirit_res_fix_list.push("")
+}
+function change_spirit_res(id) {
+  console.log(spirit_res_state,id)
+  spirit_res_name_list[spirit_res_state]=Id("spirit_res_name_field").value
+  Id("spirit_res_name_field").value=spirit_res_name_list[id]
+
+  spirit_res_fix_list[spirit_res_state]=Id("spirit_res_value_field").value
+  Id("spirit_res_value_field").value=spirit_res_fix_list[id]
+  spirit_res_state=id
+
+  renderButtons();
+}
+////////////////////////      
 function all_save(mode){
   var data={format:2,
             save_type:"all",
@@ -1623,8 +2859,22 @@ function all_save(mode){
               fix_value:Id("avoid_value_field").value,
               effects:[],
               avoid_list:[]
-            }
-
+            },
+            "magic":{
+              fix_value:Id("magic_value_field").value,
+              effects:[],
+              magic_list:[]
+            },
+            "life_res":{
+              fix_value:Id("life_res_value_field").value,
+              effects:[],
+              life_res_list:[]
+            },
+            "spirit_res":{
+              fix_value:Id("spirit_res_value_field").value,
+              effects:[],
+              spirit_res_list:[]
+            },
           }
   
   for(let i=1;i<=damage_field_count;i++){
@@ -1668,7 +2918,50 @@ function all_save(mode){
   }
   for(let i=0;i<list_count;i++){
     data.avoid.avoid_list.push({
+        "avoid_name":avoid_name_list[i],
         "avoid_fix":avoid_fix_list[i],
+    })
+  }
+
+  for(let i=1;i<=magic_field_count;i++){
+    data.magic.effects.push({
+        effect_name:Id("magic_effect_name_"+i).value,
+        effect:Id("magic_effect_"+i).value,
+        enabled:Id("magic_enable_"+i).checked
+    })
+  }
+  for(let i=0;i<list_count;i++){
+    data.magic.magic_list.push({
+        "magic_name":magic_name_list[i],
+        "magic_fix":magic_fix_list[i],
+    })
+  }
+
+  for(let i=1;i<=life_res_field_count;i++){
+    data.life_res.effects.push({
+        effect_name:Id("life_res_effect_name_"+i).value,
+        effect:Id("life_res_effect_"+i).value,
+        enabled:Id("life_res_enable_"+i).checked
+    })
+  }
+  for(let i=0;i<list_count;i++){
+    data.life_res.life_res_list.push({
+        "life_res_name":life_res_name_list[i],
+        "life_res_fix":life_res_fix_list[i],
+    })
+  }
+  
+  for(let i=1;i<=spirit_res_field_count;i++){
+    data.spirit_res.effects.push({
+        effect_name:Id("spirit_res_effect_name_"+i).value,
+        effect:Id("spirit_res_effect_"+i).value,
+        enabled:Id("spirit_res_enable_"+i).checked
+    })
+  }
+  for(let i=0;i<list_count;i++){
+    data.spirit_res.spirit_res_list.push({
+        "spirit_res_name":spirit_res_name_list[i],
+        "spirit_res_fix":spirit_res_fix_list[i],
     })
   }
 
@@ -1710,11 +3003,16 @@ async function all_load(mode){
     }
     damage_data=data.impact;
     hit_data=data.hit;
-    avoid_data=data.avoid
-
+    avoid_data=data.avoid;
+    magic_data=data.magic;
+    life_res_data=data.life_res;
+    spirit_res_data=data.spirit_res;
     const damage_tem_count=damage_field_count;
     const hit_tem_count=hit_field_count;
     const avoid_tem_count=avoid_field_count;
+    const magic_tem_count=magic_field_count;
+    const life_res_tem_count=life_res_field_count;
+    const spirit_res_tem_count=spirit_res_field_count;    
     if(data.save_type=="all"){
       if(data.format==1){
         console.log(data.weapon_name)
@@ -1837,11 +3135,13 @@ async function all_load(mode){
           }
 
           for(i=0;i<avoid_data.avoid_list.length;i++){
+          avoid_name_list[i]=avoid_data["avoid_list"][i]["avoid_name"]
           avoid_fix_list[i]=avoid_data["avoid_list"][i]["avoid_fix"]        
           }
       
           avoid_state=0
           Id("avoid_value_field").value=avoid_fix_list[0]
+          Id("avoid_name_field").value=avoid_name_list[0]
           
           effect_count=avoid_data.effects.length;
           console.log(effect_count);
@@ -1858,6 +3158,82 @@ async function all_load(mode){
             Id("avoid_enable_"+i).checked=avoid_data.effects[i-1].enabled;
 
           }
+
+          for(i=0;i<magic_data.magic_list.length;i++){
+          magic_name_list[i]=magic_data["magic_list"][i]["magic_name"]
+          magic_fix_list[i]=magic_data["magic_list"][i]["magic_fix"]        
+          }
+      
+          magic_state=0
+          Id("magic_value_field").value=magic_fix_list[0]
+          Id("magic_name_field").value=magic_name_list[0]
+          
+          effect_count=magic_data.effects.length;
+          console.log(effect_count);
+
+          for(let j=0;j<magic_tem_count;j++){
+          magic_remove_field()
+          } 
+          for(let i=1;i<=effect_count;i++){
+          magic_add_field();
+            //Id("damage_felds.row[i]").value
+            
+            Id("magic_effect_name_"+i).value=magic_data.effects[i-1].effect_name;
+            Id("magic_effect_"+i).value=magic_data.effects[i-1].effect;
+            Id("magic_enable_"+i).checked=magic_data.effects[i-1].enabled;
+
+          }
+
+          for(i=0;i<life_res_data.life_res_list.length;i++){
+          life_res_name_list[i]=life_res_data["life_res_list"][i]["life_res_name"]
+          life_res_fix_list[i]=life_res_data["life_res_list"][i]["life_res_fix"]        
+          }
+      
+          life_res_state=0
+          Id("life_res_value_field").value=life_res_fix_list[0]
+          Id("life_res_name_field").value=life_res_name_list[0]
+          
+          effect_count=life_res_data.effects.length;
+          console.log(effect_count);
+
+          for(let j=0;j<life_res_tem_count;j++){
+          life_res_remove_field()
+          } 
+          for(let i=1;i<=effect_count;i++){
+          life_res_add_field();
+            //Id("damage_felds.row[i]").value
+            
+            Id("life_res_effect_name_"+i).value=life_res_data.effects[i-1].effect_name;
+            Id("life_res_effect_"+i).value=life_res_data.effects[i-1].effect;
+            Id("life_res_enable_"+i).checked=life_res_data.effects[i-1].enabled;
+
+          }
+
+          for(i=0;i<spirit_res_data.spirit_res_list.length;i++){
+          spirit_res_name_list[i]=spirit_res_data["spirit_res_list"][i]["spirit_res_name"]
+          spirit_res_fix_list[i]=spirit_res_data["spirit_res_list"][i]["spirit_res_fix"]        
+          }
+      
+          spirit_res_state=0
+          Id("spirit_res_value_field").value=spirit_res_fix_list[0]
+          Id("spirit_res_name_field").value=spirit_res_name_list[0]
+          
+          effect_count=spirit_res_data.effects.length;
+          console.log(effect_count);
+
+          for(let j=0;j<spirit_res_tem_count;j++){
+          spirit_res_remove_field()
+          } 
+          for(let i=1;i<=effect_count;i++){
+          spirit_res_add_field();
+            //Id("damage_felds.row[i]").value
+            
+            Id("spirit_res_effect_name_"+i).value=spirit_res_data.effects[i-1].effect_name;
+            Id("spirit_res_effect_"+i).value=spirit_res_data.effects[i-1].effect;
+            Id("spirit_res_enable_"+i).checked=spirit_res_data.effects[i-1].enabled;
+
+          }
+
         notify("Load complete!");
         }
       }
@@ -1888,6 +3264,15 @@ function load_from_text(){
   }
   else if(data_type=="avoid"){
     avoid_load("text");
+  }
+  else if(data_type=="magic"){
+    magic_load("text")
+  }
+  else if(data_type=="life_res"){
+    life_res_load("text")
+  }
+  else if(data_type=="spirit_res"){
+    spirit_res_load("text")
   }
   else if(data_type=="all"){
     all_load("text");
@@ -2013,7 +3398,7 @@ grid-template-columns: 155px 95px 35px 35px 35px;
 }
 
 .tab-btn{
-  width:100px;
+  width:65px;
   height:60px;
   border: 2px solid #88f;
   border-radius: 8px;
@@ -2092,6 +3477,11 @@ grid-template-columns: 155px 95px 35px 35px 35px;
   height:200px;
   width:500px;
   margin:5px
+}
+
+.file_saves{
+  height:140px;
+  overflow: auto;
 }
 
 .hint{
